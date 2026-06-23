@@ -1,0 +1,14 @@
+/*
+  Override "mỗi Chương 1 trang" — đúng chuẩn New Page (Điều 8, STT 3).
+  Dùng cho văn bản hành chính có Chương rõ ràng.
+  Cách dùng: thêm  --css "src/styles/pagebreak.css"  vào lệnh xuất.
+*/
+
+h1 {
+  page-break-before: always;
+  margin-top: 0;
+}
+
+.doc-content > h1:first-child {
+  page-break-before: auto;
+}

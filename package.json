@@ -1,0 +1,31 @@
+{
+  "name": "md2pdf-pro",
+  "version": "1.0.0",
+  "description": "Professional Markdown to PDF converter CLI for Node.js",
+  "type": "module",
+  "bin": {
+    "md2pdf-pro": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "check": "node --check src/cli.js && node --check src/converter.js"
+  },
+  "keywords": [
+    "markdown",
+    "pdf",
+    "cli",
+    "converter"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.10.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "puppeteer": "^24.10.2"
+  }
+}

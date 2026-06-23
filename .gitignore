@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Trình cài đặt / binary lớn
+*.msi
+
+# Thư mục làm việc tạm
+scratch/
+scratchpad/
+
+# File tạm của Word/Office khi đang mở
+~$*
+
+# ===== Tài liệu (KHÔNG commit) =====
+# Output sinh ra và tài liệu nội bộ; chỉ giữ source code + hướng dẫn.
+*.pdf
+*.docx
+# Nhưng GIỮ template DOCX dùng cho việc xuất file
+!src/styles/reference.docx
+!src/styles/reference_backup.docx
+
+# File markdown là TÀI LIỆU (không phải hướng dẫn dự án)
+MyProfile_OVERVIEW.md
+eBOSS.Transfer.WPS - Tai lieu.md
+tai_lieu_noi_bo_8_nguyen_tac.md
+
+# File XML chỉnh tay tạm thời
+styles_edit.xml
+
+# Diagrams sinh kèm tài liệu
+diagrams/

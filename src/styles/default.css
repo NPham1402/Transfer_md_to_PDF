@@ -1,0 +1,335 @@
+/*
+  Theo quy định soạn thảo Word (Điều 7, Điều 8):
+  - Font: Calibri (Body), sans-serif
+  - Line spacing: Single (1.15)
+  - Tiêu đề chính: 20pt Bold
+  - Chương (h1):   18pt Bold, New Page
+  - Khoản (h2):    16pt Bold, Spacing Before 12pt
+  - Điều  (h3):    11pt Bold Italic, Spacing Before 12pt
+  - Nội dung:      11pt, Spacing Before 6pt
+  - Ghi chú:       9pt, màu đỏ
+  - Table header:  11pt Bold, padding 3pt
+  - Table data:    11pt, padding 3pt
+*/
+
+:root {
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #d1d5db;
+  --bg-soft: #f5f5f5;
+  --note-color: #dc2626;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-family: "Calibri", "Arial", "Segoe UI", sans-serif;
+  line-height: 1.15;
+  font-size: 11pt;
+  text-rendering: optimizeLegibility;
+}
+
+.doc {
+  max-width: 190mm;
+  margin: 0 auto;
+}
+
+/* Tiêu đề chính văn bản: 20pt Bold (STT 1) */
+.doc-header {
+  margin-bottom: 6pt;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.doc-header h1 {
+  font-size: 20pt;
+  font-weight: bold;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.3;
+  page-break-before: auto;
+}
+
+.doc-meta {
+  margin-top: 3pt;
+  color: var(--muted);
+  font-size: 11pt;
+}
+
+/* Mục lục */
+.toc {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 4mm 5mm;
+  margin-bottom: 6pt;
+}
+
+.toc h2 {
+  margin: 0 0 3pt;
+  font-size: 11pt;
+  font-weight: bold;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin: 1.5pt 0;
+  font-size: 11pt;
+}
+
+.toc .toc-level-2 {
+  margin-left: 5mm;
+}
+
+.toc .toc-level-3 {
+  margin-left: 10mm;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Chương (h1): 18pt Bold, Text Level 1 (STT 3)
+   Mặc định CHẢY LIÊN TỤC (không ép sang trang). Muốn mỗi Chương 1 trang theo
+   chuẩn "New Page" → thêm --css "src/styles/pagebreak.css". */
+h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  color: var(--text);
+  line-height: 1.3;
+  margin-top: 18pt;
+  margin-bottom: 0;
+  page-break-before: auto;
+}
+
+.doc-content > h1:first-child {
+  margin-top: 0;
+}
+
+/* Khoản (h2): 16pt Bold, Spacing Before 12pt, Text Level 2 (STT 4) */
+h2 {
+  font-size: 16pt;
+  font-weight: bold;
+  color: var(--text);
+  line-height: 1.3;
+  margin-top: 12pt;
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Điều (h3): 11pt Bold Italic, Spacing Before 12pt, Text Level 2 (STT 5) */
+h3 {
+  font-size: 11pt;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.3;
+  margin-top: 12pt;
+  margin-bottom: 0;
+}
+
+/* Tiêu đề con (h4): 14pt Bold, Spacing Before 0 (STT 2) */
+h4 {
+  font-size: 14pt;
+  font-weight: bold;
+  color: var(--text);
+  line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Nội dung văn bản chung: 11pt, Spacing Before 6pt (STT 6) */
+p,
+ul,
+ol,
+blockquote,
+table,
+pre {
+  margin-top: 6pt;
+  margin-bottom: 0;
+  font-size: 11pt;
+}
+
+/* Nội dung bullets/numbering: 11pt, Spacing Before 6pt (STT 7) */
+ul,
+ol {
+  padding-left: 6mm;
+}
+
+li {
+  margin-top: 6pt;
+  font-size: 11pt;
+}
+
+li:first-child {
+  margin-top: 0;
+}
+
+/* Dòng ghi chú: 9pt, Red, cùng paragraph (STT 8) */
+blockquote {
+  border-left: 2px solid var(--note-color);
+  margin-left: 0;
+  padding: 0 3mm;
+  font-size: 9pt;
+  color: var(--note-color);
+  font-style: italic;
+}
+
+/* Table: Dòng tiêu đề 11pt Bold, padding 3pt, Repeat Header Row (STT 9) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11pt;
+  margin-top: 6pt;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+th {
+  border: 1px solid var(--line);
+  padding: 3pt 4pt;
+  text-align: left;
+  vertical-align: top;
+  font-weight: bold;
+  font-size: 11pt;
+  background: #f3f4f6;
+}
+
+/* Table: Dòng dữ liệu 11pt, padding 3pt (STT 10) */
+td {
+  border: 1px solid var(--line);
+  padding: 3pt 4pt;
+  text-align: left;
+  vertical-align: top;
+  font-size: 11pt;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 3px;
+  padding: 3mm;
+  overflow-x: auto;
+  font-size: 9.5pt;
+  margin-top: 6pt;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+  font-size: 9.5pt;
+}
+
+:not(pre) > code {
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 0.4mm 1.4mm;
+  border-radius: 2px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 6pt 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+.mermaid {
+  border: 1px solid var(--line);
+  padding: 2mm;
+  margin-top: 6pt;
+  background: #ffffff;
+  text-align: center;
+}
+
+.mermaid svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-fit-page {
+  break-inside: avoid;
+}
+
+.diagram-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.diagram-block > h2,
+.diagram-block > h3,
+.diagram-block > h4 {
+  break-after: avoid;
+}
+
+.diagram-block .mermaid {
+  margin-top: 0;
+}
+
+.mermaid-fallback {
+  break-inside: avoid;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+ul.task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.task-list-item {
+  display: flex;
+  gap: 2mm;
+}
+
+.task-list-item input {
+  margin-top: 1mm;
+}
+
+@media print {
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  pre,
+  .diagram-block,
+  .mermaid,
+  .mermaid-fallback,
+  blockquote,
+  img {
+    break-inside: avoid;
+  }
+}
